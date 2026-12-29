@@ -28,6 +28,6 @@ Run `node tests/engine.test.cjs` from the repository root (Node.js, no packages)
 
 ## GitHub Pages
 
-In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The root `index.html` is the game, and `.nojekyll` keeps deployment static.
+In **Settings → Pages**, set Source to **GitHub Actions**. The `Test and deploy You Don't Know Phi` workflow runs on every push to `main` or by manual dispatch from the Actions tab. It runs the engine tests before publishing only `index.html` and `.nojekyll` to GitHub Pages. A failed test prevents deployment.
 
 See [LICENSE](LICENSE).
