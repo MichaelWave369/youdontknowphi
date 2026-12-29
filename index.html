@@ -55,33 +55,1105 @@ const rows=[
 ["general","Altermath","At 120 BPM, how many beats happen in 15 seconds?","30","15","60","120","120 × 15/60 = 30.","math"],
 ["general","Altermath","At exactly 3:00, what's the smaller angle between clock hands?","90 degrees","45 degrees","120 degrees","180 degrees","360° / 4 = 90°.","math"],
 ["general","Altermath","Nine coffee cups in a square. Remove the center cup. How many remain?","8","6","7","9","9 − 1 = 8. No decaf loopholes.","math"]];
-const bank=rows.map((r,i)=>({id:"q"+(i+1),era:r[0],category:r[1],prompt:r[2],answer:r[3],choices:r.slice(3,7),fact:r[7],source:sources[r[8]]}));
+Object.assign(sources,{
+  "retro": [
+    "Computer History Museum — technology history (background)",
+    "https://www.computerhistory.org/timeline/"
+  ],
+  "record": [
+    "Library of Congress — sound recording formats (background)",
+    "https://www.loc.gov/programs/national-recording-preservation-plan/tools-and-resources/vintage-audio-formats-and-equiment-information/guide-to-vintage-audio-formats/"
+  ],
+  "walkman": [
+    "Sony — personal audio milestones",
+    "https://www.sony.com/en/SonyInfo/CorporateInfo/History/sonyhistory-e.html"
+  ],
+  "audio": [
+    "OpenStax — physics of sound (background)",
+    "https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves"
+  ],
+  "network": [
+    "Cloudflare — networking learning center (background)",
+    "https://www.cloudflare.com/learning/network-layer/"
+  ],
+  "tech": [
+    "Computer History Museum — computing history (background)",
+    "https://www.computerhistory.org/timeline/"
+  ],
+  "space": [
+    "NASA — solar system facts (background)",
+    "https://science.nasa.gov/solar-system/solar-system-facts/"
+  ],
+  "science": [
+    "OpenStax — physics (background)",
+    "https://openstax.org/details/books/physics"
+  ],
+  "chem": [
+    "OpenStax — chemistry (background)",
+    "https://openstax.org/details/books/chemistry-2e"
+  ],
+  "biology": [
+    "OpenStax — biology (background)",
+    "https://openstax.org/details/books/biology-2e"
+  ],
+  "geo": [
+    "Britannica — geography and travel (background)",
+    "https://www.britannica.com/browse/Geography-Travel"
+  ],
+  "culture": [
+    "Britannica — arts and culture (background)",
+    "https://www.britannica.com/browse/Arts-Culture"
+  ],
+  "art": [
+    "Louvre — Mona Lisa",
+    "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana"
+  ]
+});
+const originalBank=rows.map((r,i)=>({id:"q"+(i+1),pack:"original",era:r[0],category:r[1],prompt:r[2],answer:r[3],choices:r.slice(3,7),fact:r[7],source:sources[r[8]]}));
+const packData=[
+  {
+    "id": "rewind",
+    "name": "Rewind & Replay",
+    "description": "Retro technology, games and analog nostalgia",
+    "rows": [
+      [
+        "What does VHS stand for?",
+        "Video Home System",
+        "Visual Hi-Fi Standard",
+        "Video Handheld Storage",
+        "Virtual Home Screen",
+        "VHS stands for Video Home System.",
+        "retro"
+      ],
+      [
+        "What device turns a vinyl record's groove into an electrical signal?",
+        "Cartridge",
+        "Capstan",
+        "Flywheel",
+        "Transformer",
+        "The stylus and cartridge convert groove motion into a signal.",
+        "record"
+      ],
+      [
+        "What was the primary storage technology inside a floppy disk?",
+        "Magnetic recording",
+        "Laser-etched glass",
+        "Flash memory",
+        "A mechanical punched card",
+        "A floppy disk stores data magnetically on a flexible disk.",
+        "retro"
+      ],
+      [
+        "Which company introduced the original Walkman?",
+        "Sony",
+        "Philips",
+        "Panasonic",
+        "Atari",
+        "Sony introduced the portable Walkman cassette player.",
+        "walkman"
+      ],
+      [
+        "What did CRT stand for on a classic television?",
+        "Cathode-ray tube",
+        "Color raster technology",
+        "Coaxial reception terminal",
+        "Compact radio tuner",
+        "A CRT uses an electron beam to excite a phosphor-coated screen.",
+        "retro"
+      ],
+      [
+        "Which physical medium was commonly used for 8-track cartridges?",
+        "Magnetic tape",
+        "Optical glass",
+        "Vinyl grooves",
+        "Solid-state memory",
+        "An 8-track cartridge contains a continuous loop of magnetic tape.",
+        "tape"
+      ],
+      [
+        "What does a modem do in traditional dial-up networking?",
+        "Modulates and demodulates signals",
+        "Measures monitor brightness",
+        "Moves disk heads",
+        "Mixes stereo channels",
+        "The word modem combines modulator and demodulator.",
+        "retro"
+      ],
+      [
+        "Which video game console manufacturer created the Genesis, also called Mega Drive?",
+        "Sega",
+        "Nintendo",
+        "Sony",
+        "Commodore",
+        "The Genesis is Sega's North American name for the Mega Drive.",
+        "retro"
+      ],
+      [
+        "What color is the classic original Game Boy display often described as?",
+        "Greenish monochrome",
+        "Full-color RGB",
+        "Pure red",
+        "Blue and yellow",
+        "The original Game Boy used a non-backlit monochrome LCD.",
+        "retro"
+      ],
+      [
+        "What does CD stand for?",
+        "Compact disc",
+        "Computer drive",
+        "Crystal data",
+        "Continuous drum",
+        "A compact disc is an optical storage format.",
+        "record"
+      ],
+      [
+        "In a film camera, what material records the image?",
+        "Light-sensitive film",
+        "Magnetic disk",
+        "Liquid crystal display",
+        "Speakers",
+        "Photographic film uses light-sensitive material to capture an image.",
+        "retro"
+      ],
+      [
+        "What is a rabbit-ear antenna named for?",
+        "Its two projecting rods",
+        "Its white plastic case",
+        "Its magnetic field",
+        "Its circular base",
+        "Two adjustable rods resemble rabbit ears.",
+        "retro"
+      ],
+      [
+        "Which record speed is commonly associated with a 12-inch LP album?",
+        "33⅓ RPM",
+        "78 RPM",
+        "120 RPM",
+        "9 RPM",
+        "Most modern LP albums play at 33⅓ revolutions per minute.",
+        "record"
+      ],
+      [
+        "Which device copies a printed page using light and toner in many offices?",
+        "Photocopier",
+        "Oscilloscope",
+        "Cassette deck",
+        "Plotter pen",
+        "An electrophotographic copier forms and transfers a toner image.",
+        "retro"
+      ],
+      [
+        "What was used to rewind a cassette by hand when the batteries died?",
+        "A pencil or pen",
+        "A magnet",
+        "A laser pointer",
+        "A floppy disk",
+        "A pencil fitting the reel hub can turn it manually. Monday has no further comment.",
+        "tape"
+      ],
+      [
+        "What kind of signal did an AM radio receive?",
+        "Amplitude-modulated",
+        "Amplitude-measured",
+        "Analog-multiplexed only",
+        "Audio-memory",
+        "AM denotes amplitude modulation of a carrier.",
+        "retro"
+      ],
+      [
+        "Which optical disc format was widely used for home movies before Blu-ray?",
+        "DVD",
+        "Cassette",
+        "VHS tape",
+        "8-track",
+        "DVD is an optical disc format widely used for video.",
+        "record"
+      ],
+      [
+        "Which of these is an input device for an arcade cabinet?",
+        "Joystick",
+        "Speaker",
+        "Picture tube",
+        "Power transformer",
+        "A joystick sends player directional input.",
+        "retro"
+      ]
+    ]
+  },
+  {
+    "id": "bounce",
+    "name": "More Bounce Music Lab",
+    "description": "DJ gear, rhythm, sound and dancefloor math",
+    "rows": [
+      [
+        "What does BPM measure in music?",
+        "Beats per minute",
+        "Bass per meter",
+        "Bars per microphone",
+        "Bits per measure",
+        "BPM describes the rate of the beat.",
+        "audio"
+      ],
+      [
+        "How many beats are in eight bars of 4/4 time?",
+        "32",
+        "16",
+        "24",
+        "64",
+        "Eight bars times four beats per bar equals 32.",
+        "math"
+      ],
+      [
+        "What does a DJ crossfader generally blend?",
+        "Two audio channels",
+        "Two monitor resolutions",
+        "Two light bulbs",
+        "Two microphone stands",
+        "A crossfader controls the relative levels of two channels.",
+        "audio"
+      ],
+      [
+        "Which frequency range is commonly called sub-bass?",
+        "Very low frequencies",
+        "Very high ultrasonic frequencies",
+        "Only vocal consonants",
+        "Exactly 1 kHz",
+        "Sub-bass refers to very low audio frequencies.",
+        "audio"
+      ],
+      [
+        "What happens to frequency when a pitch rises one octave?",
+        "It doubles",
+        "It halves",
+        "It triples",
+        "It stays fixed",
+        "An octave corresponds to a 2:1 frequency ratio.",
+        "math"
+      ],
+      [
+        "At 128 BPM, how many beats occur in 30 seconds?",
+        "64",
+        "128",
+        "32",
+        "96",
+        "128 × 30/60 equals 64 beats.",
+        "math"
+      ],
+      [
+        "Which control reduces low bass frequencies on a mixer?",
+        "Low EQ",
+        "Pan",
+        "Gain meter",
+        "Cue light",
+        "A low-frequency equalizer adjusts bass content.",
+        "audio"
+      ],
+      [
+        "Which device converts sound pressure into an electrical signal?",
+        "Microphone",
+        "Loudspeaker",
+        "Crossfader",
+        "Subwoofer enclosure",
+        "A microphone is an electroacoustic input transducer.",
+        "audio"
+      ],
+      [
+        "What does stereo audio use?",
+        "Two channels",
+        "Exactly four channels",
+        "No channels",
+        "One channel only",
+        "Stereo typically uses separate left and right channels.",
+        "audio"
+      ],
+      [
+        "What's the name for a short repeating musical segment?",
+        "Loop",
+        "Fade-out",
+        "Silence",
+        "Meter peak",
+        "A loop repeats a segment, phrase or pattern.",
+        "audio"
+      ],
+      [
+        "What does a compressor generally reduce above its threshold?",
+        "Dynamic range",
+        "Sample rate",
+        "Track length",
+        "Speaker resistance",
+        "Compression reduces the level of signals above a threshold.",
+        "audio"
+      ],
+      [
+        "What is clipping in a digital audio signal?",
+        "Peaks exceed the representable range",
+        "The tempo decreases",
+        "The channels reverse",
+        "The microphone disconnects",
+        "Digital clipping truncates waveform peaks beyond the available range.",
+        "audio"
+      ],
+      [
+        "How long are 16 beats at 120 BPM?",
+        "8 seconds",
+        "4 seconds",
+        "12 seconds",
+        "16 seconds",
+        "120 BPM is two beats per second, so 16 beats take eight seconds.",
+        "math"
+      ],
+      [
+        "Which percussion instrument typically provides the low-end pulse in dance music?",
+        "Kick drum",
+        "Hi-hat",
+        "Triangle",
+        "Tambourine",
+        "The kick drum commonly anchors the rhythm's low end.",
+        "audio"
+      ],
+      [
+        "What is the purpose of a cue channel in DJ headphones?",
+        "Preview a track before playing it",
+        "Erase a track",
+        "Change the audience's volume only",
+        "Send video to a projector",
+        "Cue monitoring lets a DJ preview audio privately.",
+        "audio"
+      ],
+      [
+        "How many beats occur in three minutes at 160 BPM?",
+        "480",
+        "320",
+        "160",
+        "640",
+        "160 × 3 equals 480 beats.",
+        "math"
+      ],
+      [
+        "Which effect creates repeated delayed copies of sound?",
+        "Echo",
+        "Noise gate",
+        "High-pass filter",
+        "Hard pan",
+        "An echo produces audible delayed repetitions.",
+        "audio"
+      ],
+      [
+        "What is the period of a 50 Hz tone?",
+        "20 milliseconds",
+        "50 milliseconds",
+        "2 seconds",
+        "100 milliseconds",
+        "1/50 seconds = 0.02 seconds = 20 milliseconds.",
+        "math"
+      ]
+    ]
+  },
+  {
+    "id": "network",
+    "name": "WaveLab Network Ops",
+    "description": "Networking, computer hardware and field-tech knowledge",
+    "rows": [
+      [
+        "Which protocol automatically assigns IP configuration to clients?",
+        "DHCP",
+        "SMTP",
+        "FTP",
+        "NTP",
+        "DHCP supplies IP configuration such as addresses and gateways.",
+        "network"
+      ],
+      [
+        "What does DNS normally translate hostnames into?",
+        "IP addresses",
+        "MAC addresses only",
+        "Passwords",
+        "File extensions",
+        "DNS resolves names to records including IP addresses.",
+        "network"
+      ],
+      [
+        "Which layer-two device forwards Ethernet frames using MAC addresses?",
+        "Switch",
+        "Modem only",
+        "Monitor",
+        "UPS",
+        "An Ethernet switch learns MAC addresses to forward frames.",
+        "network"
+      ],
+      [
+        "How many bits are in an IPv4 address?",
+        "32",
+        "16",
+        "64",
+        "128",
+        "IPv4 addresses are 32 bits long.",
+        "network"
+      ],
+      [
+        "How many bits are in an IPv6 address?",
+        "128",
+        "32",
+        "48",
+        "256",
+        "IPv6 uses 128-bit addresses.",
+        "network"
+      ],
+      [
+        "Which connector type is commonly called RJ45 for twisted-pair Ethernet?",
+        "8P8C",
+        "USB-C",
+        "BNC",
+        "HDMI",
+        "Common Ethernet modular plugs are 8-position, 8-contact connectors.",
+        "network"
+      ],
+      [
+        "Which command commonly checks IP reachability with ICMP echo?",
+        "ping",
+        "mkdir",
+        "format",
+        "rename",
+        "Ping commonly uses ICMP echo requests and replies.",
+        "network"
+      ],
+      [
+        "What does PoE deliver over compatible Ethernet cabling?",
+        "Power and data",
+        "Only analog sound",
+        "Only video",
+        "Fiber light",
+        "Power over Ethernet supplies power alongside data.",
+        "network"
+      ],
+      [
+        "Which protocol normally encrypts HTTP traffic?",
+        "TLS",
+        "ARP",
+        "DHCP",
+        "TFTP",
+        "HTTPS carries HTTP over TLS.",
+        "network"
+      ],
+      [
+        "What is the job of a default gateway?",
+        "Forward traffic to other networks",
+        "Store browser bookmarks",
+        "Cool the CPU",
+        "Assign file names",
+        "A default gateway forwards packets when no more-specific route exists.",
+        "network"
+      ],
+      [
+        "Which address is the standard IPv4 loopback host address?",
+        "127.0.0.1",
+        "8.8.8.8",
+        "192.0.2.1",
+        "255.255.255.255",
+        "127.0.0.1 refers to the local host.",
+        "network"
+      ],
+      [
+        "What does VLAN stand for?",
+        "Virtual local area network",
+        "Variable line audio node",
+        "Verified Linux access number",
+        "Video link adapter network",
+        "VLANs logically separate layer-two networks.",
+        "network"
+      ],
+      [
+        "What is an optical fiber primarily made to carry?",
+        "Light signals",
+        "Water",
+        "Copper current only",
+        "Radioactive particles",
+        "Fiber-optic communication transmits light through a waveguide.",
+        "network"
+      ],
+      [
+        "Which tool is useful for checking continuity and wire map in a copper cable?",
+        "Cable tester",
+        "Paint roller",
+        "Thermometer",
+        "HDMI splitter",
+        "A cable tester can identify continuity and wiring faults.",
+        "network"
+      ],
+      [
+        "Which storage type has no moving mechanical parts?",
+        "SSD",
+        "Hard disk drive",
+        "Tape reel",
+        "Floppy drive",
+        "Solid-state drives store information electronically.",
+        "tech"
+      ],
+      [
+        "What does RAM primarily provide?",
+        "Working memory",
+        "Permanent power",
+        "Airflow",
+        "Network routing",
+        "RAM holds data and instructions being actively used.",
+        "tech"
+      ],
+      [
+        "What does UPS stand for in a network closet?",
+        "Uninterruptible power supply",
+        "Universal packet switch",
+        "User port system",
+        "Unified processor socket",
+        "A UPS provides backup power during a power interruption.",
+        "tech"
+      ],
+      [
+        "What makes a full-duplex link different from a half-duplex link?",
+        "Simultaneous transmission and reception",
+        "No data transmission",
+        "Only broadcast packets",
+        "It has no physical medium",
+        "Full duplex permits transmission in both directions at the same time.",
+        "network"
+      ]
+    ]
+  },
+  {
+    "id": "cosmic",
+    "name": "Cosmos & Curious Matter",
+    "description": "Space, physics, chemistry and the natural world",
+    "rows": [
+      [
+        "Which star is closest to Earth?",
+        "The Sun",
+        "Sirius",
+        "Polaris",
+        "Betelgeuse",
+        "Earth orbits the Sun, our nearest star.",
+        "space"
+      ],
+      [
+        "What is the name for a galaxy containing our solar system?",
+        "Milky Way",
+        "Andromeda",
+        "Whirlpool",
+        "Sombrero",
+        "Our solar system resides within the Milky Way galaxy.",
+        "space"
+      ],
+      [
+        "Which planet is famous for its especially prominent rings?",
+        "Saturn",
+        "Earth",
+        "Mars",
+        "Mercury",
+        "Saturn has a spectacular system of rings.",
+        "planet"
+      ],
+      [
+        "What causes the ordinary day-night cycle on Earth?",
+        "Earth's rotation",
+        "The Moon's phases",
+        "Earth's magnetic poles",
+        "The Sun orbiting Earth",
+        "Earth rotates about its axis.",
+        "space"
+      ],
+      [
+        "What force keeps planets in orbit around the Sun?",
+        "Gravity",
+        "Friction",
+        "Nuclear fusion alone",
+        "Air pressure",
+        "Gravity supplies the attraction that bends orbital trajectories.",
+        "space"
+      ],
+      [
+        "What phase of matter has a fixed volume but takes the shape of its container?",
+        "Liquid",
+        "Gas",
+        "Plasma",
+        "Vacuum",
+        "Liquids keep approximately fixed volume while conforming to their container.",
+        "science"
+      ],
+      [
+        "What is the chemical symbol for oxygen?",
+        "O",
+        "Ox",
+        "Og",
+        "Oy",
+        "The element oxygen is represented by O.",
+        "chem"
+      ],
+      [
+        "Which gas is most abundant in dry Earth's atmosphere?",
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon",
+        "Nitrogen makes up about 78% of dry atmospheric air.",
+        "science"
+      ],
+      [
+        "Which process powers the Sun's energy production?",
+        "Nuclear fusion",
+        "Combustion of coal",
+        "Evaporation",
+        "Nuclear fission of uranium",
+        "Fusion of hydrogen nuclei releases energy in the Sun.",
+        "space"
+      ],
+      [
+        "What is the approximate speed of light in a vacuum?",
+        "300,000 km/s",
+        "300 km/s",
+        "3,000 km/s",
+        "30 km/s",
+        "The exact defined speed is 299,792,458 meters per second.",
+        "science"
+      ],
+      [
+        "What does a thermometer measure?",
+        "Temperature",
+        "Pressure",
+        "Electric current",
+        "Distance",
+        "Temperature describes thermal state.",
+        "science"
+      ],
+      [
+        "Which organ pumps blood around the human body?",
+        "Heart",
+        "Lung",
+        "Liver",
+        "Kidney",
+        "The heart circulates blood through the cardiovascular system.",
+        "biology"
+      ],
+      [
+        "What is the basic structural unit of living organisms?",
+        "Cell",
+        "Planet",
+        "Atom of gold",
+        "Cloud",
+        "Cells are the fundamental units of life.",
+        "biology"
+      ],
+      [
+        "What gas do plants use in photosynthesis as a carbon source?",
+        "Carbon dioxide",
+        "Helium",
+        "Neon",
+        "Argon",
+        "Photosynthesis fixes carbon dioxide into organic molecules.",
+        "biology"
+      ],
+      [
+        "What form of energy does a moving object possess?",
+        "Kinetic energy",
+        "Chemical potential only",
+        "Thermal radiation only",
+        "No energy",
+        "Kinetic energy depends on motion.",
+        "science"
+      ],
+      [
+        "What is the pH of pure water at 25 °C approximately?",
+        "7",
+        "0",
+        "14",
+        "3",
+        "At 25 °C neutral pure water has a pH close to 7.",
+        "chem"
+      ],
+      [
+        "What is a lunar eclipse caused by?",
+        "Earth's shadow falling on the Moon",
+        "The Moon blocking sunlight from Earth",
+        "Mars crossing the Sun",
+        "The Sun switching off",
+        "A lunar eclipse happens when Earth lies between the Sun and Moon.",
+        "space"
+      ],
+      [
+        "What geological phenomenon is measured using seismometers?",
+        "Seismic waves",
+        "Ocean salt content",
+        "Sunlight duration",
+        "Wind direction",
+        "Seismometers measure ground motion from seismic waves.",
+        "science"
+      ]
+    ]
+  },
+  {
+    "id": "altermath",
+    "name": "Altermath Arcade",
+    "description": "Numbers, geometry, logic and pattern challenges",
+    "rows": [
+      [
+        "What is 369 divided by 9?",
+        "41",
+        "39",
+        "36",
+        "49",
+        "9 × 41 = 369.",
+        "math"
+      ],
+      [
+        "What is the next term in 1, 1, 2, 3, 5, 8?",
+        "13",
+        "11",
+        "16",
+        "21",
+        "Each Fibonacci term is the sum of the previous two.",
+        "math"
+      ],
+      [
+        "What is 25% of 360?",
+        "90",
+        "120",
+        "45",
+        "180",
+        "360 ÷ 4 = 90.",
+        "math"
+      ],
+      [
+        "How many degrees are in a full rotation?",
+        "360",
+        "180",
+        "90",
+        "720",
+        "A full turn is 360 degrees.",
+        "math"
+      ],
+      [
+        "What is the area of a rectangle measuring 6 by 9 units?",
+        "54 square units",
+        "30 square units",
+        "15 square units",
+        "36 square units",
+        "Area is length times width: 6 × 9 = 54.",
+        "math"
+      ],
+      [
+        "Which number is prime?",
+        "29",
+        "27",
+        "21",
+        "33",
+        "29 has only 1 and 29 as positive divisors.",
+        "math"
+      ],
+      [
+        "What is the square root of 144?",
+        "12",
+        "14",
+        "72",
+        "11",
+        "12² = 144.",
+        "math"
+      ],
+      [
+        "What is 3 cubed?",
+        "27",
+        "9",
+        "81",
+        "6",
+        "3³ = 3 × 3 × 3 = 27.",
+        "math"
+      ],
+      [
+        "If a coin is fair, what is the probability of heads?",
+        "1/2",
+        "1/3",
+        "1/4",
+        "1",
+        "A fair coin has two equally likely outcomes.",
+        "math"
+      ],
+      [
+        "What is the hypotenuse of a right triangle with legs 3 and 4?",
+        "5",
+        "7",
+        "12",
+        "6",
+        "3² + 4² = 25, so the hypotenuse is 5.",
+        "math"
+      ],
+      [
+        "How many faces does a cube have?",
+        "6",
+        "8",
+        "12",
+        "4",
+        "A cube has six square faces.",
+        "math"
+      ],
+      [
+        "What is the sum of the interior angles of a Euclidean triangle?",
+        "180 degrees",
+        "360 degrees",
+        "90 degrees",
+        "270 degrees",
+        "The angles of a plane triangle add to 180 degrees.",
+        "math"
+      ],
+      [
+        "Which number is the additive identity?",
+        "0",
+        "1",
+        "-1",
+        "2",
+        "Adding zero leaves a number unchanged.",
+        "math"
+      ],
+      [
+        "What is the multiplicative identity for real numbers?",
+        "1",
+        "0",
+        "-1",
+        "10",
+        "Multiplying by one leaves a real number unchanged.",
+        "math"
+      ],
+      [
+        "Which is the decimal representation of 3/8?",
+        "0.375",
+        "0.38",
+        "0.625",
+        "0.25",
+        "3 ÷ 8 = 0.375.",
+        "math"
+      ],
+      [
+        "If 9 workers each handle 3 tickets, how many tickets are handled?",
+        "27",
+        "12",
+        "36",
+        "18",
+        "9 × 3 = 27 tickets.",
+        "math"
+      ],
+      [
+        "What is the approximate value of the golden ratio, φ?",
+        "1.618",
+        "3.142",
+        "2.718",
+        "1.414",
+        "φ = (1 + √5)/2 ≈ 1.618.",
+        "math"
+      ],
+      [
+        "If every one of 6 gear wheels has 9 teeth, how many teeth are there altogether?",
+        "54",
+        "15",
+        "36",
+        "63",
+        "6 × 9 = 54 teeth. Blobble gears approve.",
+        "math"
+      ]
+    ]
+  },
+  {
+    "id": "world",
+    "name": "World Wanderer",
+    "description": "Geography, art, language and everyday culture",
+    "rows": [
+      [
+        "Which continent contains the Sahara Desert?",
+        "Africa",
+        "Asia",
+        "Australia",
+        "Europe",
+        "The Sahara stretches across northern Africa.",
+        "geo"
+      ],
+      [
+        "What is the capital of Japan?",
+        "Tokyo",
+        "Kyoto",
+        "Osaka",
+        "Seoul",
+        "Tokyo is Japan's capital.",
+        "geo"
+      ],
+      [
+        "Which ocean borders California?",
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "California lies along the eastern Pacific.",
+        "geo"
+      ],
+      [
+        "Which country is home to the city of Rome?",
+        "Italy",
+        "Spain",
+        "Greece",
+        "Portugal",
+        "Rome is the capital of Italy.",
+        "geo"
+      ],
+      [
+        "Which language has the word 'bonjour' for hello or good day?",
+        "French",
+        "German",
+        "Italian",
+        "Japanese",
+        "Bonjour is a common French greeting.",
+        "culture"
+      ],
+      [
+        "Which continent contains the Andes mountain range?",
+        "South America",
+        "Africa",
+        "North America",
+        "Europe",
+        "The Andes run along western South America.",
+        "geo"
+      ],
+      [
+        "Which country is famous for the Great Pyramid of Giza?",
+        "Egypt",
+        "Mexico",
+        "India",
+        "Greece",
+        "The Great Pyramid stands at Giza in Egypt.",
+        "geo"
+      ],
+      [
+        "Which city contains the Eiffel Tower?",
+        "Paris",
+        "London",
+        "Berlin",
+        "Vienna",
+        "The Eiffel Tower is in Paris, France.",
+        "geo"
+      ],
+      [
+        "What is the largest ocean on Earth by area?",
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "The Pacific is the largest ocean basin.",
+        "geo"
+      ],
+      [
+        "Who painted the Mona Lisa?",
+        "Leonardo da Vinci",
+        "Vincent van Gogh",
+        "Michelangelo",
+        "Claude Monet",
+        "Leonardo da Vinci painted the Mona Lisa.",
+        "art"
+      ],
+      [
+        "Which country is associated with the Taj Mahal?",
+        "India",
+        "China",
+        "Italy",
+        "Brazil",
+        "The Taj Mahal is in Agra, India.",
+        "geo"
+      ],
+      [
+        "What kind of art is origami?",
+        "Paper folding",
+        "Stone carving",
+        "Glass blowing",
+        "Silk weaving",
+        "Origami is the art of folding paper into forms.",
+        "culture"
+      ],
+      [
+        "Which country is the birthplace of the Olympic Games in ancient history?",
+        "Greece",
+        "Canada",
+        "Japan",
+        "Egypt",
+        "Ancient Olympic competitions took place at Olympia, Greece.",
+        "culture"
+      ],
+      [
+        "Which U.S. state is known as the Bluegrass State?",
+        "Kentucky",
+        "Ohio",
+        "Indiana",
+        "California",
+        "Kentucky is nicknamed the Bluegrass State.",
+        "geo"
+      ],
+      [
+        "Which continent is the South Pole located on?",
+        "Antarctica",
+        "Asia",
+        "Africa",
+        "Europe",
+        "The geographic South Pole lies on Antarctica.",
+        "geo"
+      ],
+      [
+        "Which writing tool traditionally uses graphite?",
+        "Pencil",
+        "Chalk stick",
+        "Ballpoint pen",
+        "Fountain pen",
+        "The core of a typical pencil contains graphite.",
+        "culture"
+      ],
+      [
+        "What is the name of the famous tower in Pisa known for its tilt?",
+        "Leaning Tower of Pisa",
+        "Big Ben",
+        "CN Tower",
+        "Space Needle",
+        "The bell tower in Pisa is famous for its lean.",
+        "geo"
+      ],
+      [
+        "Which country contains both Montreal and Vancouver?",
+        "Canada",
+        "United States",
+        "France",
+        "Australia",
+        "Montreal is in Quebec and Vancouver in British Columbia.",
+        "geo"
+      ]
+    ]
+  }
+];
+const bank=[...originalBank,...packData.flatMap(p=>p.rows.map((r,i)=>({id:p.id+"-"+(i+1),pack:p.id,era:"general",category:p.name,prompt:r[0],answer:r[1],choices:r.slice(1,5),fact:r[5],source:sources[r[6]]})))];
+const packs=[{id:"original",name:"Original Midnight Mix",description:"The original balanced classic, digital and general trivia",count:originalBank.length},...packData.map(({id,name,description,rows})=>({id,name,description,count:rows.length})),{id:"all",name:"All Access Shuffle",description:"Every question pack, mixed together",count:bank.length}];
 const host={id:"monday",name:"Monday",intro:"Welcome to the only show where the coffee has a higher IQ than the host. Allegedly.",correct:["Correct. Well, there goes my low opinion of humanity.","A fact! In this economy!","Nicely done. The coffee machine applauds.","The scorekeeper is emotionally devastated."],wrong:["Incorrect. Somewhere a dictionary just closed itself.","Bold. Confident. Absolutely not.","The answer has filed a formal complaint.","I admire the commitment to the wrong direction."],timeout:"Dramatic silence. Unfortunately it isn't an answer.",finish:"Take your winnings in imaginary points and questionable dignity."};
 function shuffle(a,rng=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function validateBank(a){if(new Set(a.map(q=>q.id)).size!==a.length||a.some(q=>q.choices.length!==4||new Set(q.choices).size!==4||!q.choices.includes(q.answer)||!q.source||!q.fact))throw Error("Invalid question bank");return true}
-const provider={select(mode,rng=Math.random){const pool={};for(let e of ["classic","digital","general"])pool[e]=shuffle(bank.filter(q=>q.era===e),rng);let order=mode==="mom"?["classic","digital","digital","classic","classic","digital","digital","classic","classic","digital","digital","classic"]:mode==="solo"?["general","classic","digital","general","classic","digital","general","classic","digital"]:["general","classic","digital","general","classic","digital","digital","classic","general","digital","classic","general"];return order.map(e=>{const q=pool[e].pop();return {...q,choices:shuffle(q.choices,rng)}})}};
-const engine={create({mode="mom",names=["Mom","Mikey"],seconds=0,questionProvider=provider}={}){const deck=questionProvider.select(mode);validateBank(deck);return {mode,seconds,deck,index:0,phase:"question",wager:false,history:[],players:Array.from({length:mode==="solo"?1:2},(_,i)=>({name:String(names[i]||("Player "+(i+1))).slice(0,24),score:0,correct:0,used:false}))}},player:s=>s.index%s.players.length,final:s=>s.index>=s.deck.length-s.players.length,stake:s=>(engine.final(s)?2:1)*(s.wager?2:1),wager(s){if(s.phase!=="question"||s.players[engine.player(s)].used)return false;s.wager=!s.wager;return true},answer(s,choice){if(s.phase!=="question"||!(choice===null||Number.isInteger(choice)&&choice>=0&&choice<4))return null;const q=s.deck[s.index],i=engine.player(s),p=s.players[i],selected=choice===null?null:q.choices[choice],right=selected===q.answer,delta=(right?1000:-500)*engine.stake(s);p.score+=delta;if(right)p.correct++;if(s.wager)p.used=true;const r={player:i,question:q.prompt,selected,right,delta,answer:q.answer,source:q.source,fact:q.fact};s.history.push(r);s.phase="feedback";return r},next(s){if(s.phase!=="feedback")return false;s.index++;s.wager=false;s.phase=s.index===s.deck.length?"complete":"question";return true},winners(s){return s.players.filter(p=>p.score===Math.max(...s.players.map(p=>p.score)))}};
-validateBank(bank);window.PhiTrivia={version:"0.1.1",bank,host,provider,engine,validateBank};
-const app=document.querySelector("#app"),dialog=document.querySelector("#dialog");let state=null,voice=false,interval=null,deadline=0,left=0,settings={mode:"mom",names:["Mom","Mikey"],seconds:0};
+const provider={select(mode,rng=Math.random,pack="original"){if(!packs.some(p=>p.id===pack))throw Error("Unknown question pack");if(pack!=="original"){const pool=pack==="all"?bank:bank.filter(q=>q.pack===pack);return shuffle(pool,rng).slice(0,mode==="solo"?9:12).map(q=>({...q,choices:shuffle(q.choices,rng)}))}const pool={};for(let e of ["classic","digital","general"])pool[e]=shuffle(originalBank.filter(q=>q.era===e),rng);let order=mode==="mom"?["classic","digital","digital","classic","classic","digital","digital","classic","classic","digital","digital","classic"]:mode==="solo"?["general","classic","digital","general","classic","digital","general","classic","digital"]:["general","classic","digital","general","classic","digital","digital","classic","general","digital","classic","general"];return order.map(e=>{const q=pool[e].pop();return {...q,choices:shuffle(q.choices,rng)}})}};
+const engine={create({mode="mom",names=["Mom","Mikey"],seconds=0,pack="original",questionProvider=provider}={}){const deck=questionProvider.select(mode,Math.random,pack);validateBank(deck);return {mode,pack,seconds,deck,index:0,phase:"question",wager:false,history:[],players:Array.from({length:mode==="solo"?1:2},(_,i)=>({name:String(names[i]||("Player "+(i+1))).slice(0,24),score:0,correct:0,used:false}))}},player:s=>s.index%s.players.length,final:s=>s.index>=s.deck.length-s.players.length,stake:s=>(engine.final(s)?2:1)*(s.wager?2:1),wager(s){if(s.phase!=="question"||s.players[engine.player(s)].used)return false;s.wager=!s.wager;return true},answer(s,choice){if(s.phase!=="question"||!(choice===null||Number.isInteger(choice)&&choice>=0&&choice<4))return null;const q=s.deck[s.index],i=engine.player(s),p=s.players[i],selected=choice===null?null:q.choices[choice],right=selected===q.answer,delta=(right?1000:-500)*engine.stake(s);p.score+=delta;if(right)p.correct++;if(s.wager)p.used=true;const r={player:i,question:q.prompt,selected,right,delta,answer:q.answer,source:q.source,fact:q.fact};s.history.push(r);s.phase="feedback";return r},next(s){if(s.phase!=="feedback")return false;s.index++;s.wager=false;s.phase=s.index===s.deck.length?"complete":"question";return true},winners(s){return s.players.filter(p=>p.score===Math.max(...s.players.map(p=>p.score)))}};
+validateBank(bank);window.PhiTrivia={version:"0.2.0",bank,packs,host,provider,engine,validateBank};
+const app=document.querySelector("#app"),dialog=document.querySelector("#dialog");let state=null,voice=false,interval=null,deadline=0,left=0,settings={mode:"mom",names:["Mom","Mikey"],seconds:0,pack:"original"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),fmt=n=>n.toLocaleString(),sign=n=>(n>0?"+":"")+fmt(n);
 const booth=()=>'<div class="booth"><div class="mic" aria-hidden="true"></div><div><div class="onair">● ON AIR</div><div class="host">Monday</div><div class="muted">Your reluctant host</div></div></div>';
 function speak(t){if(voice&&"speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.92;u.pitch=.85;speechSynthesis.speak(u)}}
 function stop(){clearInterval(interval);interval=null}
-function emit(){if(state)window.dispatchEvent(new CustomEvent("phi-trivia:state",{detail:JSON.parse(JSON.stringify({phase:state.phase,index:state.index,mode:state.mode,players:state.players,history:state.history}))}))}
-function setup(){stop();state=null;app.innerHTML=`<section class="stage"><div class="hero"><div class="eyebrow">Monday's Midnight Quiz Club</div><h1>YOU DON'T<br>KNOW <b>Φ</b></h1><p class="tag">Knowledge is optional.<br>Humiliation is complimentary.</p>${booth()}<p class="quote">“${host.intro}”</p></div><div class="panel"><h2>Take the stage.</h2><p class="muted">Choose your game edition.</p><form id="setup">${[["mom","Mom vs. Mikey","Two players · classic nostalgia vs. digital era"],["duel","Midnight Duel","Two players · mixed trivia"],["solo","Solo After Hours","One player · no witnesses"]].map(([m,n,d])=>`<label class="mode"><input type="radio" name="mode" value="${m}" ${settings.mode===m?"checked":""}> <strong>${n}</strong><small>${d}</small></label>`).join("")}<div class="fields"><label>Player one<input id="p0" type="text" maxlength="24" value="${esc(settings.names[0])}"></label><label id="p1label" ${settings.mode==="solo"?"hidden":""}>Player two<input id="p1" type="text" maxlength="24" value="${esc(settings.names[1])}"></label></div><label>Answer timer<select id="seconds"><option value="0">Relaxed · No timer</option><option value="35">35 seconds</option><option value="20">20 seconds</option></select></label><p class="muted">Local couch play · no account required</p><button class="primary full">Start the show →</button></form></div></section>`;document.querySelector("#seconds").value=settings.seconds;document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>{document.querySelector("#p0").value=r.value==="mom"?"Mom":"Player 1";document.querySelector("#p1").value=r.value==="mom"?"Mikey":"Player 2";document.querySelector("#p1label").hidden=r.value==="solo"});document.querySelector("#setup").onsubmit=e=>{e.preventDefault();settings={mode:document.querySelector('[name=mode]:checked').value,names:[document.querySelector("#p0").value,document.querySelector("#p1").value],seconds:+document.querySelector("#seconds").value};start()}}
+function emit(){if(state)window.dispatchEvent(new CustomEvent("phi-trivia:state",{detail:JSON.parse(JSON.stringify({phase:state.phase,index:state.index,mode:state.mode,pack:state.pack,players:state.players,history:state.history}))}))}
+function setup(){stop();state=null;app.innerHTML=`<section class="stage"><div class="hero"><div class="eyebrow">Monday's Midnight Quiz Club</div><h1>YOU DON'T<br>KNOW <b>Φ</b></h1><p class="tag">Knowledge is optional.<br>Humiliation is complimentary.</p>${booth()}<p class="quote">“${host.intro}”</p></div><div class="panel"><h2>Take the stage.</h2><p class="muted">Choose your game edition.</p><form id="setup">${[["mom","Mom vs. Mikey","Two players · take turns across your chosen pack"],["duel","Midnight Duel","Two players · mixed trivia"],["solo","Solo After Hours","One player · no witnesses"]].map(([m,n,d])=>`<label class="mode"><input type="radio" name="mode" value="${m}" ${settings.mode===m?"checked":""}> <strong>${n}</strong><small>${d}</small></label>`).join("")}<div class="fields"><label>Player one<input id="p0" type="text" maxlength="24" value="${esc(settings.names[0])}"></label><label id="p1label" ${settings.mode==="solo"?"hidden":""}>Player two<input id="p1" type="text" maxlength="24" value="${esc(settings.names[1])}"></label></div><label>Question pack<select id="pack">${packs.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${p.count} questions</option>`).join("")}</select></label><p class="muted" id="pack-description" aria-live="polite"></p><label>Answer timer<select id="seconds"><option value="0">Relaxed · No timer</option><option value="35">35 seconds</option><option value="20">20 seconds</option></select></label><p class="muted">Local couch play · no account required</p><button class="primary full">Start the show →</button></form></div></section>`;document.querySelector("#seconds").value=settings.seconds;const packSelect=document.querySelector("#pack");packSelect.value=settings.pack;const describePack=()=>{document.querySelector("#pack-description").textContent=packs.find(p=>p.id===packSelect.value).description};packSelect.onchange=describePack;describePack();document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>{document.querySelector("#p0").value=r.value==="mom"?"Mom":"Player 1";document.querySelector("#p1").value=r.value==="mom"?"Mikey":"Player 2";document.querySelector("#p1label").hidden=r.value==="solo"});document.querySelector("#setup").onsubmit=e=>{e.preventDefault();settings={mode:document.querySelector('[name=mode]:checked').value,names:[document.querySelector("#p0").value,document.querySelector("#p1").value],seconds:+document.querySelector("#seconds").value,pack:document.querySelector("#pack").value};start()}}
 function start(){state=engine.create(settings);render(true)}
 function score(p,active){return `<div class="score ${active?"active":""}"><strong>${esc(p.name)}${active?" · TURN":""}</strong><div class="value">${fmt(p.score)}</div><div class="muted">${p.correct} correct · ${p.used?"Wager spent":"Wager ready"}</div></div>`}
 function render(fresh=false){const s=state,q=s.deck[s.index],i=engine.player(s),p=s.players[i],r=s.phase==="feedback"?s.history.at(-1):null;if(fresh){stop();left=s.seconds;deadline=Date.now()+s.seconds*1000}
 const line=r?(r.selected===null?host.timeout:(r.right?host.correct:host.wrong)[s.index%4]):engine.final(s)?"Last call. Double points. Try not to damage the furniture.":q.era==="classic"?"Before the internet started grading everyone.":q.era==="digital"?"When computers required a whole desk.":"I have a feeling this will end in arithmetic.";
-app.innerHTML=`<section class="game"><aside>${booth()}<div class="scores">${s.players.map((p,j)=>score(p,j===i)).join("")}</div></aside><div class="panel question"><div class="row"><div class="eyebrow">${engine.final(s)?"Last Call · Double Points":q.era} · Question ${s.index+1}/${s.deck.length}</div><span id="clock">${s.seconds?left+"s":"No timer"}</span></div><div class="progress"><i style="width:${100*(s.index+(r?1:0))/s.deck.length}%"></i></div><div class="eyebrow">${esc(q.category)} · ${esc(p.name)}'s turn</div><h2>${esc(q.prompt)}</h2><p class="quote">“${esc(line)}”</p><div>${q.choices.map((a,j)=>`<button data-choice="${j}" class="answer ${r&&a===q.answer?"right":r&&a===r.selected?"wrong":""}" ${r?"disabled":""}><kbd>${j+1}</kbd>${esc(a)}${r&&a===q.answer?" · Correct":""}</button>`).join("")}</div>${r?`<div class="feedback" role="status"><strong style="color:${r.right?"var(--green)":"var(--red)"}">${sign(r.delta)} points · ${r.right?"Correct":r.selected===null?"Time's up":"Incorrect"}</strong><p>${esc(q.fact)}</p>${q.source[1]?`<a target="_blank" rel="noopener noreferrer" href="${esc(q.source[1])}">Source: ${esc(q.source[0])} ↗</a>`:"Verified by direct calculation"}</div><div class="row"><button id="quit">End show</button><button class="primary" id="next">${s.index===s.deck.length-1?"Final scores":"Next question"} →</button></div>`:`<div class="row"><button id="wager" class="wager" aria-pressed="${s.wager}" ${p.used?"disabled":""}>${p.used?"Wager spent":s.wager?"Double armed!":"Double or Disgrace"}</button><span class="muted">+${fmt(1000*engine.stake(s))} / −${fmt(500*engine.stake(s))}</span><button id="quit">End show</button></div>`}</div></section>`;
+app.innerHTML=`<section class="game"><aside>${booth()}<div class="scores">${s.players.map((p,j)=>score(p,j===i)).join("")}</div></aside><div class="panel question"><div class="row"><div class="eyebrow">${engine.final(s)?"Last Call · Double Points":s.pack==="original"?q.era:packs.find(p=>p.id===s.pack).name} · Question ${s.index+1}/${s.deck.length}</div><span id="clock">${s.seconds?left+"s":"No timer"}</span></div><div class="progress"><i style="width:${100*(s.index+(r?1:0))/s.deck.length}%"></i></div><div class="eyebrow">${esc(q.category)} · ${esc(p.name)}'s turn</div><h2>${esc(q.prompt)}</h2><p class="quote">“${esc(line)}”</p><div>${q.choices.map((a,j)=>`<button data-choice="${j}" class="answer ${r&&a===q.answer?"right":r&&a===r.selected?"wrong":""}" ${r?"disabled":""}><kbd>${j+1}</kbd>${esc(a)}${r&&a===q.answer?" · Correct":""}</button>`).join("")}</div>${r?`<div class="feedback" role="status"><strong style="color:${r.right?"var(--green)":"var(--red)"}">${sign(r.delta)} points · ${r.right?"Correct":r.selected===null?"Time's up":"Incorrect"}</strong><p>${esc(q.fact)}</p>${q.source[1]?`<a target="_blank" rel="noopener noreferrer" href="${esc(q.source[1])}">Source: ${esc(q.source[0])} ↗</a>`:"Verified by direct calculation"}</div><div class="row"><button id="quit">End show</button><button class="primary" id="next">${s.index===s.deck.length-1?"Final scores":"Next question"} →</button></div>`:`<div class="row"><button id="wager" class="wager" aria-pressed="${s.wager}" ${p.used?"disabled":""}>${p.used?"Wager spent":s.wager?"Double armed!":"Double or Disgrace"}</button><span class="muted">+${fmt(1000*engine.stake(s))} / −${fmt(500*engine.stake(s))}</span><button id="quit">End show</button></div>`}</div></section>`;
 document.querySelector("#quit").onclick=()=>{if(confirm("End this game?"))setup()};if(r){document.querySelector("#next").onclick=next;document.querySelector("#next").focus()}else{document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>answer(+b.dataset.choice));document.querySelector("#wager").onclick=()=>{if(engine.wager(s))render()};if(fresh){speak(p.name+". "+line+" "+q.prompt);if(s.seconds)interval=setInterval(()=>{left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const c=document.querySelector("#clock");if(c)c.textContent=left+"s";if(!left)answer(null)},100)}}emit()}
 function answer(c){if(!state||state.phase!=="question")return;stop();const r=engine.answer(state,c);if(r){render();speak((r.selected===null?host.timeout:(r.right?host.correct:host.wrong)[state.index%4])+" "+r.fact)}}
 function next(){if(engine.next(state)){if(state.phase==="complete")finish();else render(true)}}
-function finish(){stop();const s=state,w=engine.winners(s),title=s.players.length===1?"Show complete.":w.length>1?"A magnificent tie.":w[0].name+" takes the crown.";app.innerHTML=`<div class="panel result"><div class="eyebrow">Broadcast complete</div><h2>${esc(title)}</h2><p class="quote">“${host.finish}”</p><div class="scores">${s.players.map(p=>score(p,false)).join("")}</div><div class="row"><button class="primary" id="rematch">Rematch →</button><button id="back">Change edition</button></div><details style="text-align:left;margin-top:20px"><summary>Review answers</summary><ol>${s.history.map(r=>`<li>${esc(s.players[r.player].name)}: ${esc(r.question)} — ${esc(r.answer)} (${sign(r.delta)})</li>`).join("")}</ol></details></div>`;document.querySelector("#rematch").onclick=start;document.querySelector("#back").onclick=setup;speak(title+" "+host.finish);emit()}
+function finish(){stop();const s=state,w=engine.winners(s),title=s.players.length===1?"Show complete.":w.length>1?"A magnificent tie.":w[0].name+" takes the crown.";app.innerHTML=`<div class="panel result"><div class="eyebrow">Broadcast complete · ${esc(packs.find(p=>p.id===s.pack).name)}</div><h2>${esc(title)}</h2><p class="quote">“${host.finish}”</p><div class="scores">${s.players.map(p=>score(p,false)).join("")}</div><div class="row"><button class="primary" id="rematch">Rematch →</button><button id="back">Change edition</button></div><details style="text-align:left;margin-top:20px"><summary>Review answers</summary><ol>${s.history.map(r=>`<li>${esc(s.players[r.player].name)}: ${esc(r.question)} — ${esc(r.answer)} (${sign(r.delta)})</li>`).join("")}</ol></details></div>`;document.querySelector("#rematch").onclick=start;document.querySelector("#back").onclick=setup;speak(title+" "+host.finish);emit()}
 function modal(html){document.querySelector("#dialogText").innerHTML=html;dialog.showModal()}
 document.querySelector("#voice").onclick=e=>{if(!("speechSynthesis"in window))return alert("Browser voice unavailable");voice=!voice;e.target.textContent="Voice: "+(voice?"on":"off");if(voice)speak("Monday is now on the microphone.");else speechSynthesis.cancel()};
 document.querySelector("#help").onclick=()=>modal("<h2>How to play</h2><ul><li>Alternate turns on one screen; six questions each, or nine solo.</li><li>Correct +1,000; incorrect or timeout −500.</li><li>Each player gets one optional double wager, which doubles gain or loss. Toggle it off before answering.</li><li>Last Call doubles each player's final turn; wagers stack.</li><li>Click answers or press 1–4. Timed games continue during help.</li><li>Highest score wins; ties are shared.</li></ul>");
-document.querySelector("#sources").onclick=()=>modal("<h2>Question sources</h2><p>30 original questions with institutional sources or direct calculations.</p><ul>"+Object.values(sources).map(([n,u])=>"<li>"+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+'</a>':esc(n))+"</li>").join("")+"</ul><h2>Infinite Home adapter</h2><p>window.PhiTrivia provides the bank, host, provider, engine and validator. Events: phi-trivia:state. No external scripts, accounts or automatic network requests from the game. Voice and source links may use the network.</p>");
+document.querySelector("#sources").onclick=()=>modal("<h2>Question sources</h2><p>138 original questions across seven packs, with background references or direct calculations. The All Access Shuffle includes every pack.</p><ul>"+Object.values(sources).map(([n,u])=>"<li>"+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+'</a>':esc(n))+"</li>").join("")+"</ul><h2>Infinite Home adapter</h2><p>window.PhiTrivia provides the bank, packs, host, provider, engine and validator. Events: phi-trivia:state. No external scripts, accounts or automatic network requests from the game. Voice and source links may use the network.</p>");
 document.addEventListener("keydown",e=>{if(!state||dialog.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey||["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;if(state.phase==="question"&&/^[1-4]$/.test(e.key)){e.preventDefault();answer(+e.key-1)}});
 setup();
 </script></body></html>
