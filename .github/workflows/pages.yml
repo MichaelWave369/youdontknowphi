@@ -25,12 +25,17 @@ jobs:
         with:
           node-version: '22'
       - name: Run game engine tests
-        run: node tests/engine.test.cjs
+        run: |
+          node tests/engine.test.cjs
+          node tests/classic.test.cjs
+          node tests/room.test.cjs
       - uses: actions/configure-pages@v5
-      - name: Package standalone game
+      - name: Package game room and original edition
         run: |
           mkdir -p _site
-          cp index.html .nojekyll _site/
+          cp -a dist/. _site/
+          cp index.html _site/classic.html
+          cp .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

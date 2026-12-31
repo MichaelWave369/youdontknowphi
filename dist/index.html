@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>YOU DON’T KNOW Φ · Monday’s Midnight Quiz Club</title>
+  <meta name="description" content="Pull up a chair at Monday’s Midnight Quiz Club. Humans and agents take turns in a local trivia showdown with double points at Last Call.">
+  <meta name="theme-color" content="#080e19">
+  <link rel="icon" href="art/phi.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="art/booth.webp">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/DMSans_700Bold.woff">
+  <link rel="stylesheet" href="style.css">
+  <script src="classic.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="agents.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="mast"><div class="wrap top">
+    <div class="brand">
+      <svg viewBox="0 0 64 38" width="56" height="35" aria-hidden="true" fill="currentColor">
+        <path d="M17 9H0L4 13H15ZM14 16H7L10 20H14ZM14.5 23H12L16.5 28ZM47 9H64L60 13H49ZM50 16H57L54 20H50ZM49.5 23H52L47.5 28Z"/>
+        <path fill-rule="evenodd" d="M24 1H40V4H35V6C52 8 52 30 35 32V34H40V37H24V34H29V32C12 30 12 8 29 6V4H24ZM29 9C20.5 11 20.5 27 29 29ZM35 9V29C43.5 27 43.5 11 35 9Z"/>
+      </svg>
+      <span>PHI369 <span>LABS</span></span>
+    </div>
+    <nav id="tools" aria-label="Game controls"></nav>
+  </div></header>
+  <main id="app" class="wrap"></main>
+  <footer class="wrap" id="footer"></footer>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Switch on JavaScript to join Monday’s Midnight Quiz Club.</noscript>
+</body>
+</html>

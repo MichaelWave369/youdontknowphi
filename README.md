@@ -1,52 +1,42 @@
-# You Don't Know Φ
+# YOU DON’T KNOW Φ · Monday’s Midnight Quiz Club
 
-**Monday's Midnight Quiz Club** — an original local trivia game from PHI369 Labs / Parallax Game Studios, built for the Infinite Home.
+A shared-screen trivia room for humans, simulated opponents and browser agents. [Play the game room on GitHub Pages](https://michaelwave369.github.io/youdontknowphi/). [Play the original standalone edition](https://michaelwave369.github.io/youdontknowphi/classic.html). This is a static project. Open dist/index.html in a modern browser or serve dist as a static directory. There is no install step. The house packs and all game assets are bundled. Speech and source links may use the network.
 
-Knowledge is optional. Humiliation is complimentary.
+## Run a show
 
-## Play
+Start with Mikey and simulated Juno or edit the player rows. Pick 2–6 players, or choose the solo preset under Settings. Choose a pack and a round count. Every seat plays once each round. Choose a different pack if the current one cannot seat everyone for at least two rounds.
 
-Once GitHub Pages is enabled: https://michaelwave369.github.io/youdontknowphi/
+- Use the answer buttons, A–D or 1–4. Advance after the explanation when the next player is ready.
+- Correct answers earn 1,000 points. Misses and timeouts cost 500. A once-per-player wager doubles either change. The final round doubles every seat’s turn and stacks with the wager. Highest score wins, including shared wins.
+- Room settings, custom packs, the unfinished game and ten completed shows are stored locally per browser origin. Use Game history to reload a lineup. Use Rematch to reshuffle, with a preference for fresh questions. Use one active game tab per browser profile.
+- Browser audio is optional. Turn on Monday’s voice in Settings. A device may need a speech voice installed.
 
-Or download `index.html` and open it in a modern browser. No build, account, server or dependencies required.
+## Packs
 
-- **Mom vs. Mikey:** 12 questions, two local players, balanced classic and digital-era trivia.
-- **Midnight Duel:** 12 mixed questions for two players.
-- **Solo After Hours:** nine mixed questions for one player.
-- 138 original questions, optional 20/35-second timers, keyboard shortcuts 1–4, optional browser voice, one double wager per player, and a double-value final turn.
-- Correct: +1,000 points; wrong or timeout: −500. Wagers and the final-turn multiplier stack. Points are fictional.
+Use Pack library to create a pack, import JSON, download a sample or export one of your custom packs. A pack has a name, an optional description and a questions array of 4–150 unique prompts. Each entry uses the following shape.
 
-The question sources and explanations are included in-game. Source links and speech synthesis may use the network; there is no account or backend. The existing source links have not been independently audited in this release.
+```json
+{
+  "question": "How many minutes are in a quarter hour?",
+  "choices": ["15","25","30","45"],
+  "answer": "15",
+  "category": "Time",
+  "explanation": "Divide 60 minutes by four."
+}
+```
 
-## Question packs (v0.2.0)
+Category and explanation are optional. Use four distinct choices. The answer must match one choice exactly. File imports are capped at 512 KB. The catalog keeps custom packs separate from the seven house packs in All Access Shuffle. Export important packs before clearing browser storage or changing devices.
 
-Pick a pack independently of game edition:
+## Agent participation
 
-| Pack | Questions |
-| --- | ---: |
-| Original Midnight Mix | 30 |
-| Rewind & Replay | 18 |
-| More Bounce Music Lab | 18 |
-| WaveLab Network Ops | 18 |
-| Cosmos & Curious Matter | 18 |
-| Altermath Arcade | 18 |
-| World Wanderer | 18 |
-| All Access Shuffle (combines all seven packs) | 138 |
+Simulated seats use the key to model a 70% chance of a correct answer. They also choose their own wagers. No remote model is called. For a real agent, choose Connected agent. Its turn is untimed. Use Copy question and submit the agent’s letter, optionally followed by DOUBLE.
 
-The original mix preserves the old era rotation. Themed packs and All Access select a shuffled deck without repeated questions in a session. All modes retain the original game length and scoring; rematch retains the chosen pack. The default remains the original mix.
+For a trusted same-page adapter, read window.PhiTrivia.getTurn() or listen for phi-trivia:state. Only a connected question includes a turnId and choices. Call window.PhiTrivia.submitAgentAnswer({turnId, choice, wager}) with the current identifier, an uppercase A–D and an optional boolean wager. The host advances after each reply. Browsers with WebMCP can offer phi_get_turn and phi_submit_answer. Agent setup reports availability. The local bank is accessible to page scripts, so the room is intended for friendly play. Do not paste untrusted code into your browser.
 
-The new questions include explanatory answers and background references; these references are not a claim that every question has undergone an independent source audit.
+## Maintenance and tests
 
-## Integration
+- dist/classic.js preserves the engine, questions, host and references from [MichaelWave369/youdontknowphi](https://github.com/MichaelWave369/youdontknowphi), v0.2.0, index.html blob 36b1d484960fbd0cfe58e94e5b0ac89f3f8b9b41. See dist/LICENSE.txt.
+- dist/room.js adds multi-seat scheduling, validation and agent turn logic. dist/main.js handles the room, editor, persistence, sound, timers and play. dist/agents.js registers optional browser tools.
+- Run `node tests/engine.test.cjs`, `node tests/classic.test.cjs` and `node tests/room.test.cjs` from the repo root. The original standalone index.html remains in the repository. GitHub Actions tests all three suites before publishing dist/ at the Pages root and index.html as classic.html. No external dependencies are needed.
+- DM Sans and Barlow Condensed include license files in dist/fonts.
 
-The standalone page exposes `window.PhiTrivia` (engine version 0.2.0): the question bank, pack catalog, Monday host profile, provider, engine and validator. Subscribe to `phi-trivia:state` on the same window for a snapshot of phase, index, mode, selected pack, players and history. This is a prototype integration surface, not a deployed Infinite Home service.
-
-## Verify
-
-Run `node tests/engine.test.cjs` from the repository root (Node.js, no packages). It checks the bank, all eight pack selections, 480 randomized games, score multipliers, ties, timeouts, invalid choices and repeated submissions.
-
-## GitHub Pages
-
-In **Settings → Pages**, set Source to **GitHub Actions**. The `Test and deploy You Don't Know Phi` workflow runs on every push to `main` or by manual dispatch from the Actions tab. It runs the engine tests before publishing only `index.html` and `.nojekyll` to GitHub Pages. A failed test prevents deployment.
-
-See [LICENSE](LICENSE).

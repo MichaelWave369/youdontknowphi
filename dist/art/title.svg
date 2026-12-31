@@ -1,0 +1,39 @@
+<svg viewBox="0 0 556 293" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill-rule="evenodd" aria-label="You don’t know Phi">
+<defs>
+ <linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fffced"/><stop offset="1" stop-color="#ffebc5"/></linearGradient>
+ <linearGradient id="gold" x2=".08" y2="1"><stop stop-color="#ffe58a"/><stop offset=".43" stop-color="#ffca48"/><stop offset="1" stop-color="#ffa51f"/></linearGradient>
+ <filter id="f" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch" result="noise"/>
+  <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.19 0 0 0 0 0.08 0 0 0 0 0.01 0 0 0 2.1 -1.24" />
+  <feComposite in2="SourceGraphic" operator="in" result="flecks"/>
+  <feBlend in="flecks" in2="SourceGraphic" mode="multiply"/>
+ </filter>
+ <path id="o" d="M0 15Q0 0 16 0H41Q57 0 57 15V85Q57 100 41 100H16Q0 100 0 85ZM22 21V79Q22 83 26 83H31Q35 83 35 79V21Q35 17 31 17H26Q22 17 22 21Z"/>
+ <path id="n" d="M0 100V0H21L39 52 37 0H57V100H37L18 47 20 100Z"/>
+ <g id="top">
+  <path d="M0 0H23L31 37 39 0H62L42 65V100H19V65Z"/>
+  <use x="65" xlink:href="#o"/>
+  <path d="M129 0H151V78Q151 82 155 82H160Q164 82 164 78V0H186V85Q186 100 170 100H145Q129 100 129 85Z"/>
+  <path d="M209 0H246Q266 0 266 18V82Q266 100 246 100H209ZM231 18V82H238Q244 82 244 76V24Q244 18 238 18Z"/>
+  <use x="273" xlink:href="#o"/>
+  <use x="337" xlink:href="#n"/>
+  <path d="M400 0H418V18L409 33H400L405 19H400Z M423 0H479V19H462V100H440V19H423Z"/>
+ </g>
+ <g id="bottom">
+  <path d="M0 0H27V46L45 0H74L50 55 76 120H46L30 75 27 81V120H0Z"/>
+  <use transform="translate(82 0) scale(1.27 1.2)" xlink:href="#n"/>
+  <use transform="translate(163 0) scale(1.27 1.2)" xlink:href="#o"/>
+  <path d="M239 0H266L272 76 283 0H306L316 76 323 0H349L332 120H304L294 57 284 120H256Z"/>
+  <path d="M399 -5H430V10C462 13 477 30 477 60S462 107 430 110V125H399V110C367 107 352 90 352 60S367 13 399 10ZM400 30Q380 33 380 60T400 90ZM429 30V90Q449 87 449 60T429 30Z"/>
+ </g>
+ <g id="type"><use xlink:href="#top"/><use y="113" xlink:href="#bottom"/></g>
+</defs>
+<g transform="translate(44 53) rotate(-5) skewX(-6)">
+ <use xlink:href="#type" stroke="#080e1c" stroke-width="11" stroke-linejoin="round" fill="#080e1c" transform="translate(5 10)"/>
+ <use xlink:href="#type" stroke="#080e1c" stroke-width="8" stroke-linejoin="round" fill="#080e1c"/>
+ <use xlink:href="#type" fill="#913622" transform="translate(3.6 6)"/>
+ <use xlink:href="#type" fill="#c15026" transform="translate(2.1 3.6)"/>
+ <use xlink:href="#top" fill="url(#cream)" filter="url(#f)"/>
+ <use y="113" xlink:href="#bottom" fill="url(#gold)" filter="url(#f)"/>
+ <path fill="#ffbf42" d="M-3 8L-36 -8 -30 -17ZM-3 20L-38 16 -38 25ZM-2 -2L-19 -25 -11 -28ZM493 107L517 80 524 90ZM497 116L527 108 528 118ZM495 129L523 138 520 146Z"/>
+</g></svg>
